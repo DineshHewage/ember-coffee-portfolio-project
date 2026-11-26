@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
+/* ── Brand CSS custom properties ─────────────────────────── */
+/* These are the canonical colour values. Everything else      */
+/* references them via var() so a single edit propagates       */
+/* to both CSS and the Tailwind token layer below.             */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ember-bg:        #0A0804;
+  --ember-surface:   #120B08;
+  --ember-frame-bg:  #0A0904;
+  --ember-heading:   #F5EBDD;
+  --ember-copper:    #C8813A;
+  --ember-caramel:   #E0A96D;
 }
 
+/* ── Tailwind v4 theme tokens ─────────────────────────────── */
+/* After defining a token here you can use it as a Tailwind    */
+/* utility: bg-ember-bg, text-ember-copper, etc.               */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-ember-bg:       var(--ember-bg);
+  --color-ember-surface:  var(--ember-surface);
+  --color-ember-frame-bg: var(--ember-frame-bg);
+  --color-ember-heading:  var(--ember-heading);
+  --color-ember-copper:   var(--ember-copper);
+  --color-ember-caramel:  var(--ember-caramel);
+
+  /* Fonts ─ next/font injects --font-playfair and --font-inter  */
+  /* into the HTML element; these tokens map Tailwind utility     */
+  /* classes (font-serif → Playfair Display, font-sans → Inter). */
+  --font-serif: var(--font-playfair);
+  --font-sans:  var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ─────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ember-bg);
+  color: var(--ember-heading);
+  font-family: var(--font-inter, ui-sans-serif, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* ── Scroll offset: leaves room for the fixed 64px navbar ─── */
+[id] {
+  scroll-margin-top: 4rem;
+}
+
+/* ── Focus rings ─────────────────────────────────────────── */
+/* Applied to every interactive element via the :focus-visible  */
+/* pseudo-class so keyboard users always see a copper outline.   */
+*:focus-visible {
+  outline: 2px solid var(--ember-copper);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── Scroll-hint animation ───────────────────────────────── */
+@keyframes scroll-down {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  25%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+.animate-scroll-hint {
+  animation: scroll-down 1.8s ease-in-out infinite;
+}
+
+/* Respect prefers-reduced-motion for the scroll hint */
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-hint {
+    animation: none;
+    transform: none;
+    opacity: 0.4;
+  }
+  /* Scroll-reveal blocks show their final state immediately */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* Also disable Framer Motion default transitions */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Hairline divider helper ─────────────────────────────── */
+.ember-divider {
+  border: none;
+  border-top: 1px solid var(--ember-copper);
+  opacity: 0.2;
+}
+
+/* ── Tab-bar scrollbar hide (menu tabs on mobile) ─────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
