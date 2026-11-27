@@ -551,6 +551,19 @@ export const siteConfig = {
 
 // ─────────────────────────── Helpers ─────────────────────────
 
+/**
+ * Sub-folder the site is hosted in. Empty on your computer and on a normal
+ * domain. On GitHub Pages project sites (user.github.io/repo-name) the build
+ * workflow sets NEXT_PUBLIC_BASE_PATH=/repo-name, so every file in /public
+ * (frames, logo) is requested from the right place.
+ */
+export const basePath: string = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
+/** Prefixes a /public file path ("/brand/logo.webp") with the base path. */
+export function asset(path: string): string {
+  return `${basePath}${path}`;
+}
+
 /** Formats a whole-rupee amount, e.g. 2990 → "Rs 2,990". */
 export function formatPrice(amount: number): string {
   // 'en-US' keeps server and browser output identical (no hydration mismatch).
@@ -569,7 +582,7 @@ export function telHref(phone: string): string {
 export function getFrameUrl(frameNumber: number, isMobile: boolean): string {
   const cfg = isMobile ? siteConfig.frames.mobile : siteConfig.frames.desktop;
   const padded = String(frameNumber).padStart(cfg.padding, '0');
-  return `${cfg.folder}/${cfg.prefix}${padded}.${cfg.extension}`;
+  return asset(`${cfg.folder}/${cfg.prefix}${padded}.${cfg.extension}`);
 }
 
 /**

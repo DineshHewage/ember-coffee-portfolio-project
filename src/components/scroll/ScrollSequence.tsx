@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect, useSyncExternalStore } from 'react';
 import { useScroll, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
-import { siteConfig, getFrameUrl, getFrameForProgress } from '@/config/siteConfig';
+import { siteConfig, getFrameUrl, getFrameForProgress, asset } from '@/config/siteConfig';
 import { StoryOverlay } from './StoryOverlay';
 import { CopperButton } from '@/components/ui/CopperButton';
 
@@ -279,7 +279,7 @@ function Loader({ percent }: { percent: number }) {
       aria-label={`Loading animation: ${Math.round(percent)}%`}
     >
       <Image
-        src={siteConfig.brand.logo}
+        src={asset(siteConfig.brand.logo)}
         alt={siteConfig.brand.name}
         width={200}
         height={134}

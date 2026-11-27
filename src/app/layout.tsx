@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Inter } from 'next/font/google';
 import './globals.css';
-import { siteConfig } from '@/config/siteConfig';
+import { siteConfig, asset } from '@/config/siteConfig';
 
 // ── Fonts ─────────────────────────────────────────────────────
 // Variables are injected into <html> so components can use them
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     type:      'website',
     images: [
       {
-        url:    siteConfig.seo.ogImage,
+        url:    asset(siteConfig.seo.ogImage),
         width:  1200,
         height: 630,
         alt:    siteConfig.brand.name,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card:        'summary_large_image',
     title:       siteConfig.seo.title,
     description: siteConfig.seo.description,
-    images:      [siteConfig.seo.ogImage],
+    images:      [asset(siteConfig.seo.ogImage)],
   },
 };
 

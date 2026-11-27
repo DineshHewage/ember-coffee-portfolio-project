@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { siteConfig, telHref } from '@/config/siteConfig';
+import { siteConfig, telHref, asset } from '@/config/siteConfig';
 
 export function Footer() {
   const { brand, footer, nav, visit, social } = siteConfig;
@@ -14,7 +14,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Image
-            src={brand.logo}
+            src={asset(brand.logo)}
             alt={brand.name}
             width={brand.logoWidth}
             height={brand.logoHeight}
